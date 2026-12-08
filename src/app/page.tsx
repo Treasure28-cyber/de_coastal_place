@@ -13,13 +13,13 @@ const eventTypes = [
   { title: 'Corporate Events', text: 'A professional setting with rooms on-site for out-of-town guests.', icon: Utensils },
 ];
 const faqs = [
-  ['How many guests can the hall seat?', <span key="answer">Seats up to <Confirm>CAPACITY</Confirm> guests. Please contact us to confirm the setup for your event.</span>],
-  ['How do I check if my date is free?', "Send us your date and guest count on WhatsApp or call, and we'll confirm availability."],
-  ['Can my guests lodge at the venue?', 'Yes. Hotel rooms are on-site.'],
-  ['Do you offer catering and drinks for events?', <span key="answer"><Confirm>CONFIRM</Confirm> — please contact our team for catering and drinks details.</span>],
-  ['Is there backup power?', <span key="answer"><Confirm>CONFIRM</Confirm></span>],
-  ['Is there parking?', <span key="answer"><Confirm>CONFIRM</Confirm></span>],
-  ['How do I secure my date?', <span key="answer"><Confirm>CONFIRM</Confirm> — contact us to discuss booking and payment details.</span>],
+  { question: 'How many guests can the hall seat?', answer: <>Seats up to <Confirm>CAPACITY</Confirm> guests. Please contact us to confirm the setup for your event.</> },
+  { question: 'How do I check if my date is free?', answer: "Send us your date and guest count on WhatsApp or call, and we'll confirm availability." },
+  { question: 'Can my guests lodge at the venue?', answer: 'Yes. Hotel rooms are on-site.' },
+  { question: 'Do you offer catering and drinks for events?', answer: <><Confirm>CONFIRM</Confirm> — please contact our team for catering and drinks details.</> },
+  { question: 'Is there backup power?', answer: <Confirm>CONFIRM</Confirm> },
+  { question: 'Is there parking?', answer: <Confirm>CONFIRM</Confirm> },
+  { question: 'How do I secure my date?', answer: <><Confirm>CONFIRM</Confirm> — contact us to discuss booking and payment details.</> },
 ] as const;
 const dishes = ['Breakfast', 'Local Delicacies', 'Grills & Barbecue', 'Main Meals', 'Small Chops', 'Desserts', 'Cocktails', 'Mocktails', 'Wines', 'Premium Spirits', 'Beer'];
 
@@ -98,7 +98,7 @@ export default function HomePage() {
 
       <section className="reviews-section section-dark" id="reviews"><div className="container reviews-inner"><div><p className="eyebrow">Reviews</p><h2>Good times are<br /><em>meant to be shared.</em></h2></div><div className="reviews-placeholder"><div className="google-mark">G</div><div><p>Real guest reviews</p><span>Google reviews will appear here</span></div><span className="placeholder-label">PLACEHOLDER</span></div></div></section>
 
-      <section className="faq-section section-ivory" id="faq"><div className="container faq-grid"><div className="faq-title"><p className="eyebrow dark-eyebrow">Good to know</p><h2>Questions,<br /><em>answered.</em></h2><p>Need a little more detail? We’re happy to help you plan.</p><a href="#contact" className="text-link dark-link">Talk to our team <ArrowRight size={15} /></a></div><div className="accordion">{faqs.map(([question, answer], index) => <article className={`faq-item ${openFaq === index ? 'faq-open' : ''}`} key={question}><button className="faq-question" aria-expanded={openFaq === index} onClick={() => setOpenFaq(openFaq === index ? null : index)}><span className="faq-index">0{index + 1}</span><span>{question}</span><ChevronDown size={18} /></button>{openFaq === index && <div className="faq-answer">{answer}</div>}</article>)}</div></div></section>
+      <section className="faq-section section-ivory" id="faq"><div className="container faq-grid"><div className="faq-title"><p className="eyebrow dark-eyebrow">Good to know</p><h2>Questions,<br /><em>answered.</em></h2><p>Need a little more detail? We’re happy to help you plan.</p><a href="#contact" className="text-link dark-link">Talk to our team <ArrowRight size={15} /></a></div><div className="accordion">{faqs.map(({ question, answer }, index) => <article className={`faq-item ${openFaq === index ? 'faq-open' : ''}`} key={question}><button className="faq-question" aria-expanded={openFaq === index} onClick={() => setOpenFaq(openFaq === index ? null : index)}><span className="faq-index">0{index + 1}</span><span>{question}</span><ChevronDown size={18} /></button>{openFaq === index && <div className="faq-answer">{answer}</div>}</article>)}</div></div></section>
 
       <section className="closing-banner"><div className="closing-image"><Photo src="/images/hall-1.webp" alt="The event hall ready to welcome the next celebration" sizes="100vw" /></div><div className="closing-scrim" /><div className="container closing-content"><p className="eyebrow">A beautiful day starts here</p><h2>Your date could be<br /><em>the next celebration.</em></h2><p>Tell us your date and guest count. We’ll confirm availability and take it from there.</p><div className="closing-actions"><a href="#contact" className="button button-primary">Check Date Availability <ArrowRight size={16} /></a><a href={`tel:+${phone}`} className="button button-secondary"><Phone size={15} /> Call Us</a></div></div></section>
 
