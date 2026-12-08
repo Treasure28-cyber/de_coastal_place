@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import { useEffect, useState } from 'react';
-import { ArrowDown, ArrowRight, ArrowUpRight, BedDouble, CalendarDays, Check, ChevronDown, Clock3, Facebook, Instagram, MapPin, Menu, MessageCircle, Music2, PartyPopper, Phone, Send, Utensils, X } from 'lucide-react';
+import { ArrowDown, ArrowRight, ArrowUpRight, BedDouble, CalendarDays, Check, ChevronDown, Clock3, Instagram, MapPin, Menu, MessageCircle, Music2, PartyPopper, Phone, Send, Utensils, X } from 'lucide-react';
 
 const phone = '2348135841358';
 const navLinks = [ ['Events', '#events'], ['The Hall', '#hall'], ['Lounge', '#lounge'], ['Rooms', '#rooms'], ['Menu', '#dine'], ['Gallery', '#gallery'], ['Contact', '#contact'] ];
@@ -13,13 +13,13 @@ const eventTypes = [
   { title: 'Corporate Events', text: 'A professional setting with rooms on-site for out-of-town guests.', icon: Utensils },
 ];
 const faqs = [
-  ['How many guests can the hall seat?', <>Seats up to <Confirm>CAPACITY</Confirm> guests. Please contact us to confirm the setup for your event.</>],
+  ['How many guests can the hall seat?', <span key="answer">Seats up to <Confirm>CAPACITY</Confirm> guests. Please contact us to confirm the setup for your event.</span>],
   ['How do I check if my date is free?', "Send us your date and guest count on WhatsApp or call, and we'll confirm availability."],
   ['Can my guests lodge at the venue?', 'Yes. Hotel rooms are on-site.'],
-  ['Do you offer catering and drinks for events?', <><Confirm>CONFIRM</Confirm> — please contact our team for catering and drinks details.</>],
-  ['Is there backup power?', <Confirm>CONFIRM</Confirm>],
-  ['Is there parking?', <Confirm>CONFIRM</Confirm>],
-  ['How do I secure my date?', <><Confirm>CONFIRM</Confirm> — contact us to discuss booking and payment details.</>],
+  ['Do you offer catering and drinks for events?', <span key="answer"><Confirm>CONFIRM</Confirm> — please contact our team for catering and drinks details.</span>],
+  ['Is there backup power?', <span key="answer"><Confirm>CONFIRM</Confirm></span>],
+  ['Is there parking?', <span key="answer"><Confirm>CONFIRM</Confirm></span>],
+  ['How do I secure my date?', <span key="answer"><Confirm>CONFIRM</Confirm> — contact us to discuss booking and payment details.</span>],
 ] as const;
 const dishes = ['Breakfast', 'Local Delicacies', 'Grills & Barbecue', 'Main Meals', 'Small Chops', 'Desserts', 'Cocktails', 'Mocktails', 'Wines', 'Premium Spirits', 'Beer'];
 
