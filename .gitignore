@@ -1,0 +1,7 @@
+﻿node_modules/
+.next/
+out/
+_provided-assets/
+_provided-homepage/
+de-coastal-place-source.tar.gz
+*.tsbuildinfo
