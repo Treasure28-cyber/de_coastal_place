@@ -19,7 +19,7 @@ const faqs = [
   ['Do you offer catering and drinks for events?', <><Confirm>CONFIRM</Confirm> — please contact our team for catering and drinks details.</>],
   ['Is there backup power?', <Confirm>CONFIRM</Confirm>],
   ['Is there parking?', <Confirm>CONFIRM</Confirm>],
-  ['How do I secure my date?', <Confirm>CONFIRM</Confirm> — contact us to discuss booking and payment details.</>],
+  ['How do I secure my date?', <><Confirm>CONFIRM</Confirm> — contact us to discuss booking and payment details.</>],
 ] as const;
 const dishes = ['Breakfast', 'Local Delicacies', 'Grills & Barbecue', 'Main Meals', 'Small Chops', 'Desserts', 'Cocktails', 'Mocktails', 'Wines', 'Premium Spirits', 'Beer'];
 
